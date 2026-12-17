@@ -7,12 +7,17 @@ EXT_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 all: pack
 
 pack:
-	gnome-extensions pack . --force --out-dir=.
+	gnome-extensions pack . --force --out-dir=. --extra-source=purgeportCli.js
 
 install: pack
+	@if [ -L "$(EXT_DIR)" ]; then rm -f "$(EXT_DIR)"; fi
 	gnome-extensions install --force $(BUNDLE)
 
 symlink:
+	@if [ -d "$(EXT_DIR)" ] && [ ! -L "$(EXT_DIR)" ]; then \
+		echo "Error: $(EXT_DIR) is an installed directory. Run 'make uninstall' before 'make symlink'." >&2; \
+		exit 1; \
+	fi
 	mkdir -p $(dir $(EXT_DIR))
 	ln -sfn $(CURDIR) $(EXT_DIR)
 

@@ -1,1 +1,164 @@
-/* Add your custom extension styling here */
+/* Purgeport GNOME Shell Extension Styles */
+
+.purgeport-header-item,
+.purgeport-banner-item,
+.purgeport-list-item {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.purgeport-header {
+    spacing: 8px;
+    min-width: 440px;
+}
+
+.purgeport-title {
+    font-weight: bold;
+    font-size: 1.05em;
+}
+
+.purgeport-count-badge {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.purgeport-refresh-btn {
+    border-radius: 6px;
+    padding: 5px;
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.purgeport-refresh-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.purgeport-refresh-btn:active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.purgeport-refresh-busy {
+    opacity: 0.45;
+}
+
+.purgeport-banner {
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.9em;
+    max-width: 440px;
+}
+
+.purgeport-banner-info {
+    background-color: rgba(46, 194, 126, 0.18);
+    color: #8ff0a4;
+}
+
+.purgeport-banner-error {
+    background-color: rgba(224, 27, 36, 0.22);
+    color: #ff9f9b;
+}
+
+.purgeport-scroll {
+    max-height: 380px;
+    min-width: 440px;
+}
+
+.purgeport-list {
+    spacing: 6px;
+    padding: 2px 0;
+}
+
+.purgeport-state-label {
+    padding: 16px 8px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    max-width: 440px;
+}
+
+.purgeport-state-error {
+    color: #ff9f9b;
+}
+
+.purgeport-row {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 8px 10px;
+    spacing: 10px;
+}
+
+.purgeport-row:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.purgeport-info {
+    spacing: 3px;
+}
+
+.purgeport-meta-row {
+    spacing: 8px;
+}
+
+.purgeport-port-badge {
+    background-color: rgba(53, 132, 228, 0.24);
+    color: #99c1f1;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 0.92em;
+}
+
+.purgeport-command {
+    font-weight: bold;
+    max-width: 150px;
+}
+
+.purgeport-pid-user {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.88em;
+}
+
+.purgeport-detail {
+    color: rgba(255, 255, 255, 0.55);
+    font-family: monospace;
+    font-size: 0.82em;
+    max-width: 300px;
+}
+
+.purgeport-actions {
+    spacing: 6px;
+}
+
+.purgeport-btn {
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.purgeport-btn-term {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.purgeport-btn-term:hover {
+    background-color: rgba(255, 190, 111, 0.28);
+    color: #ffbe6f;
+}
+
+.purgeport-btn-kill {
+    background-color: rgba(224, 27, 36, 0.25);
+    color: #ff9f9b;
+}
+
+.purgeport-btn-kill:hover {
+    background-color: rgba(224, 27, 36, 0.48);
+    color: #ffffff;
+}
+
+.purgeport-btn-busy {
+    opacity: 0.45;
+}

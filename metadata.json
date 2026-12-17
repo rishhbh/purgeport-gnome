@@ -1,8 +1,9 @@
 {
-  "name": "Purgeport",
+  "name": "purgeport",
   "description": "A GNOME Shell extension for monitoring active ports, identifying the processes using them, and terminating processes directly from your desktop.",
   "uuid": "purgeport@rishhbh",
   "shell-version": [
     "51"
-  ]
+  ],
+  "version-name": "0.1.0"
 }
