@@ -8,6 +8,18 @@ Gio._promisify(
 );
 
 const VALID_PID_RE = /^[1-9]\d*$/;
+export const INSTALL_COMMAND = 'npm install -g purgeport';
+
+/**
+ * Error thrown when the `purgeport` CLI executable cannot be located.
+ */
+export class PurgeportNotFoundError extends Error {
+    constructor() {
+        super(`purgeport CLI not found. Install it with: ${INSTALL_COMMAND}`);
+        this.name = 'PurgeportNotFoundError';
+        this.code = 'PURGEPORT_NOT_FOUND';
+    }
+}
 
 /**
  * Locate the `purgeport` executable in PATH or common user/global bin paths.
@@ -74,7 +86,7 @@ function createLauncher(binaryPath) {
 async function runPurgeport(args, cancellable = null) {
     const binary = resolvePurgeportBinary();
     if (!binary)
-        throw new Error('`purgeport` CLI was not found in PATH or ~/.npm-global/bin.');
+        throw new PurgeportNotFoundError();
 
     const launcher = createLauncher(binary);
     const proc = launcher.spawnv([binary, ...args]);

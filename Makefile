@@ -7,7 +7,7 @@ EXT_DIR = $(HOME)/.local/share/gnome-shell/extensions/$(UUID)
 all: pack
 
 pack:
-	gnome-extensions pack . --force --out-dir=. --extra-source=purgeportCli.js
+	gnome-extensions pack . --force --out-dir=. --extra-source=src
 
 install: pack
 	@if [ -L "$(EXT_DIR)" ]; then rm -f "$(EXT_DIR)"; fi

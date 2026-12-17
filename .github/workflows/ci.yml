@@ -1,0 +1,111 @@
+name: Extension Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    name: Validate Extension & CLI Integration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate metadata.json
+        run: |
+          python3 -m json.tool metadata.json >/dev/null
+          node -e '
+            const fs = require("node:fs");
+            const meta = JSON.parse(fs.readFileSync("metadata.json", "utf8"));
+            if (!meta.uuid || !meta.name || !Array.isArray(meta["shell-version"])) {
+              throw new Error("metadata.json is missing required fields");
+            }
+          '
+
+      - name: Syntax check JavaScript files
+        run: |
+          for f in extension.js src/*.js; do
+            node --check "$f"
+          done
+
+      - name: Install GJS and purgeport CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gjs lsof
+          npm install -g purgeport
+
+      - name: Test src/cli.js with GJS
+        run: |
+          TEST_SCRIPT=$(mktemp --suffix=.mjs)
+          trap 'rm -f "$TEST_SCRIPT"' EXIT
+
+          cat <<EOF > "$TEST_SCRIPT"
+          import Gio from 'gi://Gio';
+          import GLib from 'gi://GLib';
+          import System from 'system';
+          import {
+              resolvePurgeportBinary,
+              listListeningPorts,
+              killProcessByPid,
+          } from 'file://${{ github.workspace }}/src/cli.js';
+
+          const loop = GLib.MainLoop.new(null, false);
+          let exitCode = 0;
+
+          function spawnDummyServer(port) {
+              return Gio.Subprocess.new(
+                  ['node', '-e', \`require('node:net').createServer().listen(\${port}, '127.0.0.1'); setInterval(() => {}, 1000);\`],
+                  Gio.SubprocessFlags.NONE
+              );
+          }
+
+          (async () => {
+              const p1 = spawnDummyServer(49191);
+              const p2 = spawnDummyServer(49192);
+              try {
+                  const bin = resolvePurgeportBinary();
+                  if (!bin)
+                      throw new Error('purgeport binary not resolved');
+
+                  const invalid = await killProcessByPid('abc');
+                  if (invalid.ok)
+                      throw new Error('Expected invalid PID to fail');
+
+                  await new Promise(r => GLib.timeout_add(GLib.PRIORITY_DEFAULT, 400, () => {
+                      r();
+                      return GLib.SOURCE_REMOVE;
+                  }));
+
+                  const before = await listListeningPorts();
+                  const e1 = before.find(x => x.port === '49191');
+                  const e2 = before.find(x => x.port === '49192');
+                  if (!e1 || !e2)
+                      throw new Error('Expected dummy listening ports in listListeningPorts() output');
+
+                  const termRes = await killProcessByPid(e1.pid, { force: false });
+                  const killRes = await killProcessByPid(e2.pid, { force: true });
+                  if (!termRes.ok || !killRes.ok)
+                      throw new Error('Failed to terminate dummy processes via src/cli.js');
+              } catch (err) {
+                  printerr(err.stack || err.message);
+                  exitCode = 1;
+              } finally {
+                  p1.force_exit();
+                  p2.force_exit();
+                  loop.quit();
+              }
+          })();
+
+          loop.run();
+          if (exitCode !== 0)
+              System.exit(exitCode);
+          EOF
+
+          gjs -m "$TEST_SCRIPT"
