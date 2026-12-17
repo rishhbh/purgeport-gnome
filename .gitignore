@@ -1,0 +1,13 @@
+# Extension bundles and build output
+*.shell-extension.zip
+*.zip
+build/
+dist/
+
+# Compiled GSettings schemas and translations
+schemas/gschemas.compiled
+po/*.mo
+
+# Tooling and OS files
+node_modules/
+.DS_Store
