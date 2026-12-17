@@ -24,7 +24,7 @@ import { PurgeportIndicator } from './src/indicator.js';
 
 export default class PurgeportExtension extends Extension {
     enable() {
-        this._indicator = new PurgeportIndicator();
+        this._indicator = new PurgeportIndicator(this.path);
         Main.panel.addToStatusArea(this.uuid, this._indicator);
 
         if (!resolvePurgeportBinary()) {

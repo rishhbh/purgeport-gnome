@@ -31,6 +31,7 @@ purgeport@rishhbh/
 │   ├── pull_request_template.md  # Standard PR checklist
 │   └── workflows/ci.yml          # Automated syntax, metadata, and GJS CLI checks
 ├── assets/                       # Screenshots, banners, and media
+├── icons/                        # Custom panel symbolic SVG icons
 ├── .editorconfig                 # Formatting rules (4-space JS, 2-space JSON/YAML, tabs for Makefile)
 ├── .gitignore                    # Ignores extension zip bundles and build artifacts
 ├── CHANGELOG.md                  # Release history

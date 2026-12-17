@@ -7,13 +7,12 @@ A GNOME Shell extension for monitoring active listening ports, identifying the p
 [![CI](https://github.com/rishhbh/purgeport-gnome/actions/workflows/ci.yml/badge.svg)](https://github.com/rishhbh/purgeport-gnome/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Powered by the **[purgeport](https://github.com/rishhbh/purgeport)** CLI (`purgeport -j`, `-p`, and `-pf`).
+> [!IMPORTANT]
+> **Requires [`purgeport`](https://github.com/rishhbh/purgeport) CLI `v1.5.0+`** installed (`npm install -g purgeport`) along with `lsof` and `ps`. This extension relies on `purgeport -j`, `-p`, and `-pf` to inspect and terminate listening processes.
 
-<!-- Add a screenshot in assets/screenshot.png and uncomment below:
 <p align="center">
-  <img src="assets/screenshot.png" alt="Purgeport GNOME Extension" width="520" />
+  <img src="https://raw.githubusercontent.com/rishhbh/purgeport-gnome/main/assets/screenshot.png" alt="purgeport-gnome" />
 </p>
--->
 
 ---
 
@@ -108,7 +107,7 @@ journalctl -f -o cat /usr/bin/gnome-shell
 
 | Target | Command | Description |
 | :--- | :--- | :--- |
-| `make pack` | `gnome-extensions pack . --force --out-dir=. --extra-source=src` | Builds `purgeport@rishhbh.shell-extension.zip` |
+| `make pack` | `gnome-extensions pack . --force --out-dir=. --extra-source=src --extra-source=icons` | Builds `purgeport@rishhbh.shell-extension.zip` |
 | `make install` | `make pack` + `gnome-extensions install --force` | Unlinks any dev symlink, packs, and installs the bundle |
 | `make symlink` | `ln -sfn $(CURDIR) ~/.local/share/gnome-shell/extensions/purgeport@rishhbh` | Links the repo for local development |
 | `make uninstall` | `gnome-extensions uninstall purgeport@rishhbh` | Uninstalls the extension |
@@ -148,7 +147,10 @@ purgeport@rishhbh/
 │   ├── pull_request_template.md
 │   └── workflows/ci.yml
 ├── assets/
-│   └── README.md
+│   ├── README.md
+│   └── screenshot.png
+├── icons/
+│   └── purgeport-symbolic.svg
 ├── .editorconfig
 ├── .gitignore
 ├── CHANGELOG.md

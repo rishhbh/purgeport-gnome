@@ -21,17 +21,22 @@ import { createMissingCliCard, createPortRow } from './ui.js';
  */
 export const PurgeportIndicator = GObject.registerClass(
     class PurgeportIndicator extends PanelMenu.Button {
-        _init() {
+        _init(extensionPath = '') {
             super._init(0.0, _('Purgeport'));
 
             this._destroyed = false;
             this._refreshCancellable = null;
             this._actionCancellables = new Set();
 
-            this.add_child(new St.Icon({
-                icon_name: 'network-server-symbolic',
-                style_class: 'system-status-icon',
-            }));
+            const iconProps = {
+                style_class: 'system-status-icon purgeport-panel-icon',
+            };
+            if (extensionPath)
+                iconProps.gicon = Gio.icon_new_for_string(`${extensionPath}/icons/purgeport-symbolic.svg`);
+            else
+                iconProps.icon_name = 'network-server-symbolic';
+
+            this.add_child(new St.Icon(iconProps));
 
             this._buildMenu();
 

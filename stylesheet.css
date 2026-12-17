@@ -1,5 +1,9 @@
 /* Purgeport GNOME Shell Extension Styles */
 
+.purgeport-panel-icon {
+    -st-icon-style: symbolic;
+}
+
 .purgeport-header-item,
 .purgeport-banner-item,
 .purgeport-list-item {
