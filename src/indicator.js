@@ -14,7 +14,7 @@ import {
     killProcessByPid,
     listListeningPorts,
 } from './cli.js';
-import { createMissingCliCard, createPortRow } from './ui.js';
+import { createMissingCliCard, createPortRow, createVerticalBox } from './ui.js';
 
 /**
  * Top-bar panel button and popup menu for inspecting and terminating listening ports.
@@ -122,12 +122,14 @@ export const PurgeportIndicator = GObject.registerClass(
                 x_expand: true,
             });
 
-            this._listBox = new St.BoxLayout({
-                orientation: Clutter.Orientation.VERTICAL,
+            this._listBox = createVerticalBox({
                 style_class: 'purgeport-list',
                 x_expand: true,
             });
-            scrollView.add_child(this._listBox);
+            if (typeof scrollView.set_child === 'function')
+                scrollView.set_child(this._listBox);
+            else
+                scrollView.add_child(this._listBox);
             listItem.add_child(scrollView);
             this.menu.addMenuItem(listItem);
 

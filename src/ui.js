@@ -6,6 +6,25 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { INSTALL_COMMAND } from './cli.js';
 
+const HAS_BOX_ORIENTATION = 'orientation' in St.BoxLayout.prototype;
+
+/**
+ * Create a vertical St.BoxLayout compatible with GNOME Shell 46-51.
+ * GNOME 46-47 use `vertical: true`; GNOME 48+ use `orientation: Clutter.Orientation.VERTICAL`
+ * (`vertical` was deprecated in 48 and removed in 51).
+ *
+ * @param {object} [props={}]
+ * @returns {St.BoxLayout}
+ */
+export function createVerticalBox(props = {}) {
+    return new St.BoxLayout({
+        ...props,
+        ...(HAS_BOX_ORIENTATION
+            ? { orientation: Clutter.Orientation.VERTICAL }
+            : { vertical: true }),
+    });
+}
+
 /**
  * Create a styled action button with accessible metadata.
  *
@@ -39,8 +58,7 @@ export function createPortRow(entry, { onTerminate }) {
         x_expand: true,
     });
 
-    const infoBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+    const infoBox = createVerticalBox({
         style_class: 'purgeport-info',
         x_expand: true,
         y_align: Clutter.ActorAlign.CENTER,
@@ -128,8 +146,7 @@ export function createPortRow(entry, { onTerminate }) {
  * @returns {St.BoxLayout}
  */
 export function createMissingCliCard({ onCopy, onRetry }) {
-    const card = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+    const card = createVerticalBox({
         style_class: 'purgeport-missing-card',
         x_expand: true,
     });

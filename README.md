@@ -69,7 +69,7 @@ make symlink
 ```
 
 > [!NOTE]
-> If you previously ran `make symlink`, `make install` automatically unlinks the symlink before running `gnome-extensions install --force` so your repository directory is never overwritten. If you previously ran `make install` and want to switch back to `make symlink`, run `make uninstall && make symlink`.
+> `make install` and `make uninstall` safely unlink `$(EXT_DIR)` if it is a symlink so your repository is never wiped. Avoid running `gnome-extensions uninstall purgeport@rishhbh` directly or uninstalling from Extension Manager while symlinked—always use `make uninstall` first. If you previously ran `make install` and want to switch to `make symlink`, run `make uninstall && make symlink`.
 
 ### Enabling the Extension
 

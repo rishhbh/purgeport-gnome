@@ -22,7 +22,11 @@ symlink:
 	ln -sfn $(CURDIR) $(EXT_DIR)
 
 uninstall:
-	gnome-extensions uninstall $(UUID)
+	@if [ -L "$(EXT_DIR)" ]; then \
+		rm -f "$(EXT_DIR)"; \
+	else \
+		gnome-extensions uninstall $(UUID); \
+	fi
 
 enable:
 	gnome-extensions enable $(UUID)

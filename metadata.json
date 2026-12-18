@@ -3,8 +3,13 @@
   "description": "A GNOME Shell extension for monitoring active ports, identifying the processes using them, and terminating processes directly from your desktop. Requires the purgeport CLI (npm install -g purgeport).",
   "uuid": "purgeport@rishhbh",
   "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
     "51"
   ],
-  "version-name": "0.1.0",
+  "version-name": "1.0.0",
   "url": "https://github.com/rishhbh/purgeport-gnome"
 }
